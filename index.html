@@ -774,7 +774,7 @@
       <p class="breakdown-extras">Included in the fee: coaching, fixtures, training and match kit, gym, video analysis, athletic testing and a performance report. Supervised housing and meals. German classes, local transport, visa support, and health, accident and liability insurance.</p>
       <p class="breakdown-excluded">Budget separately: school tuition, travel to and from Germany, personal spending and dental care.</p>
     </div>
-    <p class="breakdown-adjusted">For shorter stays, contact us for an individual quote.</p>
+    <p class="breakdown-adjusted">These are the fees for the 2027/28 season, starting in August 2027. For one semester, a shorter stay or an earlier start, ask us first and we will send you the price.</p>
   </div>
 
   <!-- Comparison -->
@@ -905,7 +905,8 @@
       </div>
     </div>
 
-    <div class="remaining-label">Then choose how to pay the remaining <strong id="remainingAmount">44,000 EUR</strong>:</div>
+    <div class="remaining-label" id="remainingLabel">Then choose how to pay the remaining <strong id="remainingAmount">44,000 EUR</strong>:</div>
+    <div class="remaining-label" id="askFirstLabel" style="display:none;">One semester: ask us first. We will send you the price and the payment options.</div>
 
     <div class="payment-options" id="paymentOptions">
       <div class="payment-option">
@@ -930,7 +931,7 @@
         </div>
       </div>
     </div>
-    <p class="financing-note">Extended plan available for one semester and full season. Contact us to discuss terms.</p>
+    <p class="financing-note" id="financingNote">Contact us to discuss the terms of the extended plan.</p>
   </div>
 
 
@@ -948,9 +949,10 @@
 
 <script>
 (function() {
-  // 2027/28 men's program fees. Semester price is still open: change it here only.
+  // 2027/28 men's program fees. The semester price is not decided yet: null shows "Ask us first"
+  // everywhere and hides the payment plans. Put the number here, and only here, once it is.
   var FULL_SEASON_EUR = 49000;
-  var SEMESTER_EUR = 29000;
+  var SEMESTER_EUR = null;
 
   var durations = {
     full:     { label: 'Full Season', eur: FULL_SEASON_EUR, period: 'August to 1 June, 10 months', monthlyMonths: 12, extendedMonths: 18 },
@@ -1043,6 +1045,10 @@
     return n.toLocaleString('en-US') + ' EUR';
   }
 
+  function priceText(dur) {
+    return dur.eur === null ? 'Ask us first' : formatEUR(dur.eur);
+  }
+
   function formatUSD(n) {
     return '$' + n.toLocaleString('en-US');
   }
@@ -1062,7 +1068,8 @@
   }
 
   function recalcUSTotal() {
-    var inputs = document.querySelectorAll('.comp-input');
+    // Only the comparison card: the family planner's fields share the class and were added in.
+    var inputs = document.querySelectorAll('#comparisonCards .comp-input');
     for (var i = 0; i < inputs.length; i++) {
       var key = inputs[i].getAttribute('data-key');
       currentUSValues[key] = parseInt(inputs[i].value) || 0;
@@ -1095,7 +1102,7 @@
 
     var itpPrice = document.createElement('div');
     itpPrice.className = 'card-price';
-    itpPrice.textContent = formatEUR(dur.eur);
+    itpPrice.textContent = priceText(dur);
 
     var itpPeriod = document.createElement('div');
     itpPeriod.className = 'card-period';
@@ -1311,6 +1318,12 @@
 
   function updateFinancing() {
     var dur = durations[currentDuration];
+    var known = dur.eur !== null;
+    document.getElementById('remainingLabel').style.display = known ? '' : 'none';
+    document.getElementById('paymentOptions').style.display = known ? '' : 'none';
+    document.getElementById('financingNote').style.display = known ? '' : 'none';
+    document.getElementById('askFirstLabel').style.display = known ? 'none' : '';
+    if (!known) return;
     var remaining = dur.eur - RESERVATION;
     var half = Math.round(remaining / 2);
     var monthlyTotal = Math.round(remaining * 1.05);
@@ -1336,7 +1349,7 @@
   // Init
   var tabEls = document.querySelectorAll('#durationTabs .duration-tab');
   for (var ti = 0; ti < tabEls.length; ti++) {
-    tabEls[ti].querySelector('.tab-price').textContent = formatEUR(durations[tabEls[ti].getAttribute('data-duration')].eur);
+    tabEls[ti].querySelector('.tab-price').textContent = priceText(durations[tabEls[ti].getAttribute('data-duration')]);
   }
   initUSValues('private');
   buildCards();
