@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FC Köln ITP - Tuition and Cost of Attendance</title>
+<title>FC Köln ITP: men's program fees for 2027/28</title>
 <style>
   /* Reset & scope everything under #itp-calculator */
   #itp-calculator {
@@ -118,48 +118,6 @@
   }
   #itp-calculator .breakdown-toggle .arrow.open {
     transform: rotate(90deg);
-  }
-  #itp-calculator .breakdown-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 14px;
-  }
-  #itp-calculator .breakdown-table th {
-    text-align: left;
-    padding: 10px 12px;
-    background: #f8fafc;
-    border-bottom: 2px solid #e2e8f0;
-    font-weight: 600;
-    color: #374151;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  #itp-calculator .breakdown-table th:nth-child(2) {
-    text-align: right;
-    width: 120px;
-  }
-  #itp-calculator .breakdown-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #f1f5f9;
-    color: #374151;
-  }
-  #itp-calculator .breakdown-table td:nth-child(2) {
-    text-align: right;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  #itp-calculator .breakdown-table td:nth-child(3) {
-    color: #6b7280;
-    font-size: 13px;
-  }
-  #itp-calculator .breakdown-table tr.total-row td {
-    border-bottom: 2px solid #e2e8f0;
-    border-top: 2px solid #e2e8f0;
-    font-weight: 700;
-    color: #1a1a1a;
   }
   #itp-calculator .breakdown-extras {
     font-size: 13px;
@@ -740,9 +698,6 @@
     #itp-calculator .comparison-cards {
       grid-template-columns: 1fr;
     }
-    #itp-calculator .breakdown-table td:nth-child(3) {
-      display: none;
-    }
     #itp-calculator .comp-card-header .card-price {
       font-size: 20px;
     }
@@ -790,86 +745,36 @@
 <div id="itp-calculator">
   <!-- Header -->
   <div class="calc-header">
-    <h2>FC Köln ITP - Tuition and Cost of Attendance</h2>
+    <h2>FC Köln ITP: men's program fees for 2027/28</h2>
     <p>See what's included and how it compares.</p>
     <div class="accent-line"></div>
   </div>
 
   <!-- Duration Tabs -->
   <div class="duration-tabs" id="durationTabs">
-    <div class="duration-tab" data-duration="3" onclick="selectDuration(3)">
-      <div class="tab-label">3 Months</div>
-      <div class="tab-price">16,000 EUR</div>
-      <div class="tab-monthly">5,333 / month</div>
-    </div>
-    <div class="duration-tab" data-duration="6" onclick="selectDuration(6)">
-      <div class="tab-label">6 Months</div>
-      <div class="tab-price">29,000 EUR</div>
-      <div class="tab-monthly">4,833 / month</div>
-    </div>
-    <div class="duration-tab active" data-duration="10" onclick="selectDuration(10)">
+    <div class="duration-tab active" data-duration="full" onclick="selectDuration('full')">
       <div class="tab-label">Full Season</div>
-      <div class="tab-price">44,000 EUR</div>
-      <div class="tab-monthly">4,400 / month</div>
+      <div class="tab-price"></div>
+      <div class="tab-monthly">August to 1 June, 10 months</div>
+    </div>
+    <div class="duration-tab" data-duration="semester" onclick="selectDuration('semester')">
+      <div class="tab-label">One Semester</div>
+      <div class="tab-price"></div>
+      <div class="tab-monthly">August or January start</div>
     </div>
   </div>
 
   <!-- What's Included Breakdown -->
   <div class="breakdown-section" id="breakdownSection">
-    <div id="breakdownFull">
-      <button class="breakdown-toggle" onclick="toggleBreakdown()">
-        <span class="arrow" id="breakdownArrow">&#9654;</span>
-        What's included in the Full Season?
-      </button>
-      <div id="breakdownContent" style="display:none;">
-        <table class="breakdown-table">
-          <thead>
-            <tr>
-              <th>Category</th>
-              <th>Amount</th>
-              <th>Includes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Athletic &amp; Academic Fees</td>
-              <td>24,700 EUR</td>
-              <td>Bundesliga club registration, UEFA licensed coaching, 5x/week team training, video analysis, 2–4 games/month, game &amp; showcase travel, league registration, full training &amp; game day kit, language school (2–3x/week), performance reports, sports medicine access, gym/pool/wellness facilities</td>
-            </tr>
-            <tr>
-              <td>Accommodation</td>
-              <td>8,000 EUR</td>
-              <td>Furnished apartment, all utilities</td>
-            </tr>
-            <tr>
-              <td>Meal Plan</td>
-              <td>4,800 EUR</td>
-              <td>3 meals/day, team dining</td>
-            </tr>
-            <tr>
-              <td>Insurance</td>
-              <td>1,500 EUR</td>
-              <td>Health, accident &amp; liability coverage</td>
-            </tr>
-            <tr>
-              <td>International Fees</td>
-              <td>5,000 EUR</td>
-              <td>Visa support, public transport pass, orientation, admin &amp; support staff</td>
-            </tr>
-            <tr class="total-row">
-              <td>Total</td>
-              <td>44,000 EUR</td>
-              <td>All-inclusive for 10 months</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="breakdown-extras">Also included: stadium tour, tickets for selected Bundesliga home games, visits to first team training sessions.</p>
-        <p class="breakdown-excluded">Not included: travel to and from Germany.</p>
-      </div>
+    <button class="breakdown-toggle" onclick="toggleBreakdown()">
+      <span class="arrow" id="breakdownArrow">&#9654;</span>
+      What's included in the fee?
+    </button>
+    <div id="breakdownContent" style="display:none;">
+      <p class="breakdown-extras">Included in the fee: coaching, matches, training and match kit, gym, video analysis, athletic testing and a performance report. Supervised housing and meals. German classes, local transport, visa support, and health, accident and liability insurance.</p>
+      <p class="breakdown-excluded">Budget separately: school tuition, travel to and from Germany, personal spending, dental care and medical costs outside the insurance coverage.</p>
     </div>
-    <div id="breakdownShort" style="display:none;">
-      <p class="breakdown-adjusted">Same services -pro training, accommodation, meals, insurance, and international support -at an adjusted rate.</p>
-    </div>
+    <p class="breakdown-adjusted">These are the fees for the 2027/28 season, starting in August 2027. <span id="askFirstNote">For one semester, a shorter stay or an earlier start</span>, ask us first. We look at each case and tell you the price.</p>
   </div>
 
   <!-- Comparison -->
@@ -879,10 +784,10 @@
     <div class="comparison-select-wrap">
       <label for="usComparison">Compare ITP to:</label>
       <select id="usComparison" onchange="updateComparison()">
-        <option value="private">Private University -$58,000/yr</option>
-        <option value="out_of_state">Public University (Out-of-State) -$45,000/yr</option>
-        <option value="in_state">Public University (In-State) -$27,000/yr</option>
-        <option value="prep">US Prep Soccer Academy -$40,000/yr</option>
+        <option value="private">Private University: $58,000/yr</option>
+        <option value="out_of_state">Public University (Out-of-State): $45,000/yr</option>
+        <option value="in_state">Public University (In-State): $27,000/yr</option>
+        <option value="prep">US Prep Soccer Academy: $40,000/yr</option>
       </select>
     </div>
 
@@ -897,10 +802,10 @@
       <span class="arrow" id="creditsArrow">&#9654;</span>
     </button>
     <div class="credits-body" id="creditsBody">
-      <p>Players train with FC K&ouml;ln while earning transferable US college credits through Arizona State University -ASU. This integrated pathway allows players to advance their football development and academic degree simultaneously during their time in Germany.</p>
+      <p>Players train with FC K&ouml;ln while earning transferable US college credits through Arizona State University (ASU). This integrated pathway allows players to advance their football development and academic degree simultaneously during their time in Germany.</p>
       <div class="credits-highlights">
         <div class="credits-highlight">
-          <span class="ch-value">12–30</span>
+          <span class="ch-value">12-30</span>
           <span class="ch-label">credits per year</span>
         </div>
         <div class="credits-highlight">
@@ -912,7 +817,7 @@
           <span class="ch-label">to US colleges &amp; universities</span>
         </div>
       </div>
-      <p>Credits transfer to most US institutions, enabling athletes to complete the equivalent of a US university year while training in Cologne -often reducing future tuition costs and time to graduation.</p>
+      <p>Credits can transfer to US colleges, so a player can move toward a degree while training in Cologne. Check with your school which credits it accepts.</p>
       <p class="credits-fine">ASU Online enrollment is arranged separately. Credit load is flexible and tailored to each player's academic level and schedule.</p>
     </div>
   </div>
@@ -991,41 +896,42 @@
   <div class="financing-section" id="financingSection">
     <h3>Payment Plans and Options</h3>
 
-    <div class="reservation-fee">
+    <div class="reservation-fee" id="reservationFee">
       <div class="rf-step">Step 1</div>
       <div class="rf-content">
         <div class="rf-label">Reservation Fee</div>
         <div class="rf-amount">5,000 EUR</div>
-        <div class="rf-detail">Due upon commitment to secure your roster spot</div>
+        <div class="rf-detail">Due at signing to secure your roster spot. Credited toward the program fee.</div>
       </div>
     </div>
 
-    <div class="remaining-label">Then choose how to pay the remaining <strong id="remainingAmount">39,000 EUR</strong>:</div>
+    <div class="remaining-label" id="remainingLabel">Then choose how to pay the remaining <strong id="remainingAmount">44,000 EUR</strong>:</div>
+    <div class="remaining-label" id="askFirstLabel" style="display:none;">One semester: ask us first. We tell you the price and how you can pay.</div>
 
     <div class="payment-options" id="paymentOptions">
       <div class="payment-option">
         <div>
           <div class="po-label">2 Installments</div>
-          <div class="po-amount" id="poTwo">19,500 EUR</div>
+          <div class="po-amount" id="poTwo">22,000 EUR</div>
           <div class="po-detail" id="poTwoDetail">&times;2 payments -at start &amp; midway</div>
         </div>
       </div>
       <div class="payment-option">
         <div>
           <div class="po-label">Monthly Plan</div>
-          <div class="po-amount" id="poMonthly">3,900 EUR</div>
-          <div class="po-detail" id="poMonthlyDetail">&times;10 months -spread across program</div>
+          <div class="po-amount" id="poMonthly">3,850 EUR</div>
+          <div class="po-detail" id="poMonthlyDetail">&times;12 months - 46,200 EUR total</div>
         </div>
       </div>
-      <div class="payment-option" id="poExtendedCard" style="display:none;">
+      <div class="payment-option">
         <div>
           <div class="po-label">Extended Plan</div>
-          <div class="po-amount" id="poExtended">1,625 EUR</div>
-          <div class="po-detail" id="poExtendedDetail">&times;24 months -payments continue after program</div>
+          <div class="po-amount" id="poExtended">2,689 EUR</div>
+          <div class="po-detail" id="poExtendedDetail">&times;18 months - 48,400 EUR total</div>
         </div>
       </div>
     </div>
-    <p class="financing-note" id="financingNote">All options cover the same services. Contact us to discuss which plan fits your situation.</p>
+    <p class="financing-note" id="financingNote">Your personal offer names the exact payment dates. Contact us to discuss the terms of the extended plan.</p>
   </div>
 
 
@@ -1034,7 +940,7 @@
     <div class="brand-mark">
       <img src="warubi-fc-koeln.png" alt="Warubi Sports | 1. FC Köln" class="brand-logo">
     </div>
-    <p class="source-note">ITP costs in EUR. US costs in USD (College Board 2025–26).</p>
+    <p class="source-note">ITP costs in EUR. US costs in USD are examples; put in your own numbers.</p>
     <p class="cta-text">Have questions about pricing or payment plans?</p>
     <p class="cta-subtext">We're happy to walk you through the details.</p>
     <a href="mailto:fccologne@warubi-sports.com?subject=FC%20K%C3%B6ln%20ITP%20-%20Tuition%20and%20Cost%20of%20Attendance" class="cta-btn">Contact Us &#8594;</a>
@@ -1043,10 +949,14 @@
 
 <script>
 (function() {
+  // 2027/28 men's program fees. A price of null shows "Ask us first" everywhere and hides the
+  // reservation and the payment plans of that choice. A number here changes the whole page.
+  var FULL_SEASON_EUR = 49000;
+  var SEMESTER_EUR = null;
+
   var durations = {
-    3:  { label: '3 Months', eur: 16000, months: '3 months', installments: 2, monthlySpan: 3 },
-    6:  { label: '6 Months', eur: 29000, months: '6 months', installments: 2, monthlySpan: 6 },
-    10: { label: 'Full Season', eur: 44000, months: '10 months', installments: 2, monthlySpan: 10 }
+    full:     { label: 'Full Season', eur: FULL_SEASON_EUR, period: 'August to 1 June, 10 months', monthlyMonths: 12, extendedMonths: 18 },
+    semester: { label: 'One Semester', eur: SEMESTER_EUR, period: 'August or January start', monthlyMonths: 8, extendedMonths: 12 }
   };
 
   var usPresets = {
@@ -1109,16 +1019,16 @@
   };
 
   var itpLineLabels = [
-    'Tuition & Training',
+    'Coaching & Training',
     'Housing',
     'Meals',
-    'Language School',
+    'German Classes',
     'Insurance',
-    'Kit & Gear',
-    'Int\'l Fees & Support'
+    'Training & Match Kit',
+    'Visa Support & Local Transport'
   ];
 
-  var currentDuration = 10;
+  var currentDuration = 'full';
   var currentPreset = 'private';
   var currentUSValues = {};
 
@@ -1133,6 +1043,10 @@
 
   function formatEUR(n) {
     return n.toLocaleString('en-US') + ' EUR';
+  }
+
+  function priceText(dur) {
+    return dur.eur === null ? 'Ask us first' : formatEUR(dur.eur);
   }
 
   function formatUSD(n) {
@@ -1154,7 +1068,8 @@
   }
 
   function recalcUSTotal() {
-    var inputs = document.querySelectorAll('.comp-input');
+    // Only the comparison card: the family planner's fields share the class and were added in.
+    var inputs = document.querySelectorAll('#comparisonCards .comp-input');
     for (var i = 0; i < inputs.length; i++) {
       var key = inputs[i].getAttribute('data-key');
       currentUSValues[key] = parseInt(inputs[i].value) || 0;
@@ -1187,11 +1102,11 @@
 
     var itpPrice = document.createElement('div');
     itpPrice.className = 'card-price';
-    itpPrice.textContent = formatEUR(dur.eur);
+    itpPrice.textContent = priceText(dur);
 
     var itpPeriod = document.createElement('div');
     itpPeriod.className = 'card-period';
-    itpPeriod.textContent = dur.months + ', all-inclusive';
+    itpPeriod.textContent = dur.period;
 
     itpHeader.appendChild(itpTitle);
     itpHeader.appendChild(itpPrice);
@@ -1295,7 +1210,7 @@
       var sVal = document.createElement('span');
       if (sItem.type === 'dash') {
         sVal.className = 'line-value dash';
-        sVal.textContent = '\u2014';
+        sVal.textContent = '-';
       } else if (sItem.type === 'extra') {
         sVal.className = 'line-value extra';
         sVal.textContent = 'Extra';
@@ -1338,20 +1253,11 @@
     var tabs = document.querySelectorAll('#durationTabs .duration-tab');
     for (var i = 0; i < tabs.length; i++) {
       var tab = tabs[i];
-      if (parseInt(tab.getAttribute('data-duration'), 10) === d) {
+      if (tab.getAttribute('data-duration') === d) {
         tab.classList.add('active');
       } else {
         tab.classList.remove('active');
       }
-    }
-    var full = document.getElementById('breakdownFull');
-    var short = document.getElementById('breakdownShort');
-    if (d === 10) {
-      full.style.display = '';
-      short.style.display = 'none';
-    } else {
-      full.style.display = 'none';
-      short.style.display = '';
     }
     buildCards();
     updateFinancing();
@@ -1412,32 +1318,27 @@
 
   function updateFinancing() {
     var dur = durations[currentDuration];
+    var known = dur.eur !== null;
+    document.getElementById('reservationFee').style.display = known ? '' : 'none';
+    document.getElementById('remainingLabel').style.display = known ? '' : 'none';
+    document.getElementById('paymentOptions').style.display = known ? '' : 'none';
+    document.getElementById('financingNote').style.display = known ? '' : 'none';
+    document.getElementById('askFirstLabel').style.display = known ? 'none' : '';
+    if (!known) return;
     var remaining = dur.eur - RESERVATION;
     var half = Math.round(remaining / 2);
-    var monthlyMonths = currentDuration === 10 ? 12 : currentDuration === 6 ? 8 : dur.monthlySpan;
     var monthlyTotal = Math.round(remaining * 1.05);
-    var monthly = Math.round(monthlyTotal / monthlyMonths);
+    var monthly = Math.round(monthlyTotal / dur.monthlyMonths);
     var extendedTotal = Math.round(remaining * 1.10);
-    var extendedMonths = currentDuration === 10 ? 18 : 12;
-    var extendedPerMonth = Math.round(extendedTotal / extendedMonths);
+    var extendedPerMonth = Math.round(extendedTotal / dur.extendedMonths);
 
     document.getElementById('remainingAmount').textContent = formatEUR(remaining);
     document.getElementById('poTwo').textContent = formatEUR(half);
-    document.getElementById('poTwoDetail').textContent = '\u00d72 payments -at start & midway';
-    document.getElementById('poMonthly').textContent = formatEUR(monthly);
-    document.getElementById('poMonthlyDetail').textContent = '\u00d7' + monthlyMonths + ' months -' + formatEUR(monthlyTotal) + ' total';
-
-    var extCard = document.getElementById('poExtendedCard');
-    var noteEl = document.getElementById('financingNote');
-    if (currentDuration >= 6) {
-      extCard.style.display = '';
-      document.getElementById('poExtended').textContent = formatEUR(extendedPerMonth);
-      document.getElementById('poExtendedDetail').textContent = '\u00d7' + extendedMonths + ' months -' + formatEUR(extendedTotal) + ' total';
-      noteEl.textContent = 'Extended plan available for 6-month and full season programs. Contact us to discuss terms.';
-    } else {
-      extCard.style.display = 'none';
-      noteEl.textContent = 'All options cover the same services. Contact us to discuss which plan fits your situation.';
-    }
+    document.getElementById('poTwoDetail').textContent = '\u00d72 payments - at start & midway';
+    document.getElementById('poMonthly').textContent = (monthly * dur.monthlyMonths === monthlyTotal ? '' : 'about ') + formatEUR(monthly);
+    document.getElementById('poMonthlyDetail').textContent = '\u00d7' + dur.monthlyMonths + ' months - ' + formatEUR(monthlyTotal) + ' instead of ' + formatEUR(remaining) + ' (5% more)';
+    document.getElementById('poExtended').textContent = (extendedPerMonth * dur.extendedMonths === extendedTotal ? '' : 'about ') + formatEUR(extendedPerMonth);
+    document.getElementById('poExtendedDetail').textContent = '\u00d7' + dur.extendedMonths + ' months - ' + formatEUR(extendedTotal) + ' instead of ' + formatEUR(remaining) + ' (10% more)';
   }
 
   window.updateComparison = function() {
@@ -1447,6 +1348,13 @@
   };
 
   // Init
+  if (SEMESTER_EUR !== null) {
+    document.getElementById('askFirstNote').textContent = 'For a shorter stay or an earlier start';
+  }
+  var tabEls = document.querySelectorAll('#durationTabs .duration-tab');
+  for (var ti = 0; ti < tabEls.length; ti++) {
+    tabEls[ti].querySelector('.tab-price').textContent = priceText(durations[tabEls[ti].getAttribute('data-duration')]);
+  }
   initUSValues('private');
   buildCards();
   updateFinancing();
